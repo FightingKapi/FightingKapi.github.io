@@ -435,7 +435,7 @@
       font-size: 13.5px;
     }
 
-    /* ---------- Changelog / license / shots ---------- */
+    /* ---------- Changelog / license ---------- */
     .timeline {
       border-left: 2px solid var(--line);
       padding-left: 18px;
@@ -470,26 +470,6 @@
       font-size: 11.5px;
       font-weight: 600;
     }
-
-    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .shot-placeholder {
-      min-height: 190px;
-      border: 1px dashed #3a4c5e;
-      border-radius: 12px;
-      background:
-        linear-gradient(135deg, rgba(242, 165, 65, 0.04), transparent 55%),
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 8px, transparent 8px 16px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      color: var(--faint);
-      text-align: center;
-      padding: 18px;
-      font-size: 13px;
-    }
-    .shot-placeholder strong { color: var(--muted); font-size: 14px; }
 
     /* ---------- Support contact ---------- */
     .contact-box {
@@ -536,8 +516,6 @@
       .lead { font-size: 14.5px; }
       .brand-text strong { font-size: 14px; }
       .brand-text small { font-size: 11px; }
-      .shots { grid-template-columns: 1fr; }
-      .shot-placeholder { min-height: 150px; }
       .actions .btn { flex: 1 1 auto; }
     }
 
@@ -816,17 +794,6 @@
         </div>
       </div>
       <p class="muted small" style="margin-top:14px;">完整变更记录见包内 <code>CHANGELOG.md</code>。</p>
-    </div>
-  </section>
-
-  <section class="section" id="screenshots">
-    <div class="container panel">
-      <h2>实机截图</h2>
-      <div class="shots">
-        <div class="shot-placeholder"><strong>Demo 场景 · 技能释放与事件面板</strong><span>实机截图待上架时补充</span></div>
-        <div class="shot-placeholder"><strong>编辑器工具 · 运行前检查 / 本机 MCP 服务</strong><span>实机截图待上架时补充</span></div>
-      </div>
-      <p class="muted small" style="margin:12px 0 0;">本页不使用 AI 生成概念图；截图由发布者在真实团结引擎运行环境中截取后更新。</p>
     </div>
   </section>
 
