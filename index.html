@@ -3,11 +3,907 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FightingKapi SkillForge（ABEA）</title>
+  <title>FightingKapi SkillForge（ABEA）· 支持与文档</title>
+  <meta name="description" content="FightingKapi SkillForge（ABEA）面向团结引擎的战斗技能开发框架：产品介绍、安装文档、编辑器工具、FAQ、许可与支持。">
+  <meta name="theme-color" content="#0b1014">
+  <meta property="og:title" content="FightingKapi SkillForge（ABEA）">
+  <meta property="og:description" content="面向团结引擎的战斗技能开发框架：用配置与 AI 构建可维护的战斗技能。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fightingkapi.github.io/">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <style>
+    :root {
+      --bg: #0b1014;
+      --bg-soft: #0f161c;
+      --surface: #131c24;
+      --surface-2: #18232d;
+      --line: #273542;
+      --line-soft: #1f2b36;
+      --text: #e9f0f6;
+      --muted: #9eafbf;
+      --faint: #7d8f9f;
+      --accent: #f2a541;
+      --accent-soft: #ffd28a;
+      --accent-deep: #9c5f14;
+      --link: #8bc9ff;
+      --ok: #6dd58c;
+      --radius: 16px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(900px 460px at 78% -10%, rgba(242, 165, 65, 0.13), transparent 65%),
+        radial-gradient(760px 420px at 6% 8%, rgba(56, 132, 196, 0.08), transparent 60%),
+        var(--bg);
+      font: 15px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #170f04;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+
+    .container {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 16, 20, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 68px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      min-width: 0;
+    }
+    .brand:hover { text-decoration: none; color: var(--text); }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 210, 138, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      flex: 0 0 auto;
+    }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+    .brand-text strong { font-size: 15px; letter-spacing: 0.01em; white-space: nowrap; }
+    .brand-text small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .nav a {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav a:hover {
+      color: var(--text);
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 72px 0 26px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--accent-soft);
+      background: rgba(242, 165, 65, 0.1);
+      border: 1px solid rgba(242, 165, 65, 0.26);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      letter-spacing: 0.02em;
+    }
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(109, 213, 140, 0.16);
+    }
+
+    h1 {
+      margin: 20px 0 14px;
+      font-size: clamp(30px, 4.6vw, 52px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.45vw, 17px);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 650;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { text-decoration: none; border-color: #3a4d5f; background: var(--surface-2); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn.primary {
+      background: linear-gradient(180deg, #f7b85a, #e79a32);
+      border-color: #f3b457;
+      color: #1b1206;
+    }
+    .btn.primary:hover { background: linear-gradient(180deg, #ffc66d, #eea33b); }
+    .btn.small { min-height: 34px; padding: 5px 12px; font-size: 13px; }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 38px;
+    }
+    .hero-meta > div {
+      background: linear-gradient(180deg, rgba(24, 35, 45, 0.9), rgba(19, 28, 36, 0.75));
+      border: 1px solid var(--line-soft);
+      border-radius: 13px;
+      padding: 15px 16px;
+    }
+    .hero-meta strong { display: block; font-size: 13px; color: var(--text); }
+    .hero-meta span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+    /* ---------- Common sections ---------- */
+    main { padding-bottom: 30px; }
+
+    section[id] { scroll-margin-top: 88px; }
+
+    .section { padding: 28px 0; }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(22, 32, 42, 0.94), rgba(17, 25, 33, 0.94));
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-size: clamp(21px, 2.4vw, 27px);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 1.05em;
+      border-radius: 3px;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    h3 { margin: 20px 0 8px; font-size: 16px; color: var(--accent-soft); }
+    h3:first-child { margin-top: 0; }
+
+    p { margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+
+    ul, ol { margin: 8px 0; padding-left: 21px; }
+    li { margin: 5px 0; }
+    li::marker { color: var(--accent); }
+
+    strong { color: #f4f8fc; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      color: #d9e7f5;
+      background: #0a1015;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 5px;
+      word-break: break-word;
+    }
+
+    .notice {
+      margin: 20px 0 0;
+      padding: 14px 16px;
+      border: 1px solid rgba(242, 165, 65, 0.34);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      background: rgba(242, 165, 65, 0.07);
+      color: #ecd8b7;
+      font-size: 13.5px;
+    }
+    .notice strong { color: var(--accent-soft); }
+    .notice p { margin: 3px 0 0; color: #dcc8a9; }
+
+    .callout {
+      margin: 16px 0 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(139, 201, 255, 0.05);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* ---------- Grids / cards ---------- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid var(--line-soft);
+      background: rgba(19, 28, 36, 0.7);
+      border-radius: 13px;
+      padding: 16px 17px;
+    }
+    .card h3 { margin: 0 0 6px; color: var(--text); font-size: 15px; }
+    .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+    .class-grid .card { position: relative; padding-top: 17px; }
+    .class-grid .card::before {
+      content: attr(data-code);
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: #0a1015;
+      border: 1px solid var(--line);
+      color: var(--accent-soft);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    /* ---------- Tables ---------- */
+    .table-wrap { overflow-x: auto; margin: 10px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 560px;
+    }
+    th, td {
+      border: 1px solid var(--line-soft);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #101920;
+      color: var(--accent-soft);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    /* ---------- Install ---------- */
+    .channel {
+      border: 1px solid var(--line-soft);
+      border-radius: 13px;
+      padding: 18px;
+      background: rgba(19, 28, 36, 0.7);
+    }
+    .channel .label {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(242, 165, 65, 0.13);
+      border: 1px solid rgba(242, 165, 65, 0.3);
+      color: var(--accent-soft);
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .channel h3 { margin-top: 4px; color: var(--text); }
+    .channel ol { margin-bottom: 0; }
+    .channel li { color: var(--muted); }
+    .channel li strong { color: var(--text); }
+
+    /* ---------- Editor tools ---------- */
+    .tool-block {
+      border: 1px solid var(--line-soft);
+      border-radius: 13px;
+      padding: 18px;
+      background: rgba(19, 28, 36, 0.68);
+      margin-top: 14px;
+    }
+    .tool-block:first-of-type { margin-top: 0; }
+    .tool-block h3 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+    .tool-block p { color: var(--muted); }
+    .tool-block p strong { color: var(--text); }
+
+    .tool-list { display: grid; gap: 6px; margin: 10px 0 0; padding-left: 20px; }
+    .tool-list li { color: var(--muted); }
+
+    /* ---------- FAQ ---------- */
+    .faq-list { display: grid; gap: 9px; }
+    details {
+      background: rgba(19, 28, 36, 0.72);
+      border: 1px solid var(--line-soft);
+      border-radius: 11px;
+      padding: 0 15px;
+    }
+    details[open] { border-color: #344757; background: rgba(22, 33, 43, 0.9); }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 12px 26px 12px 0;
+      position: relative;
+      font-weight: 650;
+      color: var(--text);
+      font-size: 14px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 2px;
+      top: 12px;
+      color: var(--accent);
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 500;
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin: 0 0 13px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* ---------- Changelog / license / shots ---------- */
+    .timeline {
+      border-left: 2px solid var(--line);
+      padding-left: 18px;
+      margin: 8px 0 0;
+    }
+    .timeline-item { position: relative; padding-bottom: 4px; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 9px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(242, 165, 65, 0.15);
+    }
+    .timeline-item .ver {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(109, 213, 140, 0.12);
+      border: 1px solid rgba(109, 213, 140, 0.3);
+      color: var(--ok);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .shot-placeholder {
+      min-height: 190px;
+      border: 1px dashed #3a4c5e;
+      border-radius: 12px;
+      background:
+        linear-gradient(135deg, rgba(242, 165, 65, 0.04), transparent 55%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 8px, transparent 8px 16px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: var(--faint);
+      text-align: center;
+      padding: 18px;
+      font-size: 13px;
+    }
+    .shot-placeholder strong { color: var(--muted); font-size: 14px; }
+
+    /* ---------- Support contact ---------- */
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(242, 165, 65, 0.28);
+      border-radius: 12px;
+      background: rgba(242, 165, 65, 0.06);
+      margin: 8px 0 14px;
+    }
+    .contact-box .addr { display: flex; flex-direction: column; gap: 2px; }
+    .contact-box .addr span { color: var(--muted); font-size: 12px; }
+    .contact-box .addr a { font-size: 18px; font-weight: 700; font-family: var(--mono); }
+
+    footer {
+      margin-top: 24px;
+      padding: 24px 0 38px;
+      color: var(--faint);
+      font-size: 12.5px;
+      border-top: 1px solid var(--line-soft);
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer p { margin: 0; }
+    footer a { color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 820px) {
+      .header-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding: 12px 0; }
+      .nav { justify-content: flex-start; }
+      .hero { padding-top: 42px; }
+      .hero-meta { grid-template-columns: 1fr; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .panel { padding: 20px 17px; }
+      .section { padding: 18px 0; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1080px); }
+      h1 { font-size: 29px; }
+      .lead { font-size: 14.5px; }
+      .brand-text strong { font-size: 14px; }
+      .brand-text small { font-size: 11px; }
+      .shots { grid-template-columns: 1fr; }
+      .shot-placeholder { min-height: 150px; }
+      .actions .btn { flex: 1 1 auto; }
+    }
+
+    @media print {
+      .site-header, .actions, .skip-link, #copy-email { display: none !important; }
+      body { background: #fff; color: #111; }
+      .panel, .card, .channel, .tool-block, details { background: #fff; border-color: #bbb; box-shadow: none; }
+      .muted, p, li, td { color: #333; }
+      code { color: #111; background: #f3f3f3; }
+    }
+  </style>
 </head>
 <body>
-  <h1>FightingKapi SkillForge（ABEA）</h1>
-  <p>面向团结引擎的战斗技能开发框架。</p>
-  <p>联系邮箱：<a href="mailto:fighting_kapi@163.com">fighting_kapi@163.com</a></p>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="FightingKapi SkillForge 首页">
+      <img src="assets/icon.png" width="42" height="42" alt="FightingKapi 图标">
+      <span class="brand-text">
+        <strong>FightingKapi SkillForge</strong>
+        <small>ABEA · 战斗技能开发框架</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#product">产品介绍</a>
+      <a href="#install">安装与文档</a>
+      <a href="#tools">编辑器工具</a>
+      <a href="#faq">FAQ</a>
+      <a href="#changelog">更新日志</a>
+      <a href="#license">许可</a>
+      <a href="#support">支持</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>v1.0.0 · 团结引擎 1.x（Unity 2022.3 内核） · 内置渲染管线</div>
+      <h1>用配置与 AI<br>构建可维护的战斗技能</h1>
+      <p class="lead">FightingKapi SkillForge（ABEA：Ability · Behavior · Effect · Actor）是面向团结引擎的声明式技能开发框架：把技能拆成可组合的功能组件，由配置描述行为，配合 AI 助手按官方模板生成可读、可 diff、可版本管理的技能配置。</p>
+      <div class="actions">
+        <a class="btn primary" href="#install">查看安装与文档</a>
+        <a class="btn" href="#tools">了解编辑器工具</a>
+        <a class="btn" href="#support">支持与联系</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>四类组件模型</strong><span>Abil · Behavior · Effect · Actor</span></div>
+        <div><strong>两套可运行样例</strong><span>Minimal 4 技能 · Demo 10 技能</span></div>
+        <div><strong>编辑器内工具</strong><span>运行前检查 · 本机 MCP 服务</span></div>
+      </div>
+      <div class="notice" role="note">
+        <strong>AI 使用提示</strong>
+        <p>本资源不内置 AI 模型与 API Key；AI 协作功能需自备支持本机 MCP 连接的 AI 客户端（客户端可能另行收费并受其服务条款约束）；不启用 AI 功能时，运行时、模板、编辑器「运行前检查」与样例均可离线使用。本资源内仅含本机 MCP 服务，不向外部服务器自动上传配置或对话。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="product">
+    <div class="container panel">
+      <h2>产品介绍</h2>
+      <p>ABEA 是一个面向技能体系的声明式领域语言（DSL）与运行时框架。技能由「技能入口 + 组件实例」组成树状逻辑链：每个组件只负责一项独立能力，组件之间不直接通信，而是通过统一的 <code>SkillContext</code> 交换施法者、目标、位置、属性与关键词等上下文。</p>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div>
+          <h3>四类组件</h3>
+          <div class="grid-2 class-grid" style="gap:12px;">
+            <div class="card" data-code="Abil"><h3>技能入口</h3><p>选择目标、直接释放、引导吟唱与被动装配等技能形态。</p></div>
+            <div class="card" data-code="Behavior"><h3>持续状态</h3><p>周期性触发、事件监听、叠层、标记与组托管等状态。</p></div>
+            <div class="card" data-code="Effect"><h3>独立动作</h3><p>伤害、治疗、延迟、持续区域、条件判断与目标搜索等。</p></div>
+            <div class="card" data-code="Actor"><h3>表现层</h3><p>动画、特效、音效、相机、UI 与地面贴花等纯表现。</p></div>
+          </div>
+        </div>
+        <div>
+          <h3>核心特点</h3>
+          <ul>
+            <li><strong>配置驱动</strong>：技能行为由 JSON 配置表达，改动可审查、可 diff、可纳入版本管理。</li>
+            <li><strong>AI 协作</strong>：随包提供 SKILL 工作流、官方模板与 schema，AI 生成后可用「运行前检查」做静态规则校验。</li>
+            <li><strong>可扩展</strong>：支持在工程侧扩展组件模板与注册自定义组件实现器。</li>
+            <li><strong>本地优先</strong>：编辑器「运行前检查」与本机 MCP 服务均可离线运行；MCP 仅监听本机 <code>127.0.0.1</code>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>随包内容</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>路径</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><code>Runtime/</code></td><td>运行时框架与组件实现器</td></tr>
+            <tr><td><code>Editor/</code></td><td>编辑器工具：<code>运行前检查</code> 菜单与本机 MCP 服务（仅在 Unity 编辑器内运行）</td></tr>
+            <tr><td><code>Templates~/</code></td><td>官方组件模板全集（37 份，含 JSONC 配置示例与 JSON Schema）；<code>~</code> 目录不会被 Unity 自动导入，需按需复制到工程侧</td></tr>
+            <tr><td><code>Documentation~/</code></td><td>包文档索引 <code>index.md</code>、参考文档 <code>references/</code>（含 <code>本机 MCP 服务.md</code>）、升级说明 <code>UPGRADING.md</code></td></tr>
+            <tr><td><code>Samples~/Minimal</code>、<code>Samples~/Demo</code></td><td>两套可运行样例（目录形态 4 技能 / 总表形态 10 教学技能与演示场景），<strong>二选一导入</strong></td></tr>
+            <tr><td><code>Skills~/abea-skill-author/</code></td><td>AI SKILL 说明书、<code>catalog.md</code> 与自包含的 <code>references/</code>、<code>templates/</code></td></tr>
+            <tr><td>根目录文档</td><td><code>README.md</code>、<code>CHANGELOG.md</code>、<code>LICENSE.md</code>、<code>Third-Party Notices.txt</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>环境与依赖</h3>
+      <ul>
+        <li><strong>引擎</strong>：团结引擎 1.x（Unity 2022.3 内核；本版本实测团结引擎 1.10.4 / 2022.3.62t16）。国际版 Unity 6 与 Unity 2022.3 LTS 不在 1.0.0 承诺范围内。</li>
+        <li><strong>渲染管线</strong>：本版本在<strong>内置渲染管线</strong>下验证；包内运行时代码不引用 URP / HDRP 专用程序集，但其他渲染管线未在本版验证。</li>
+        <li><strong>依赖</strong>：<code>com.unity.nuget.newtonsoft-json</code> 3.2.1、<code>com.unity.ugui</code> 1.0.0。</li>
+        <li><strong>两个安装通道依赖行为不同</strong>：UPM / tarball 通道自动解析包依赖；商店 <code>.unitypackage</code> 通道不会自动拉取依赖，导入前需先在 Package Manager 安装上述两个包。</li>
+        <li><strong>样例二选一</strong>：<code>Minimal</code> 与 <code>Demo</code> 不要同时导入同一工程，否则会因目录形态与总表形态并存触发 <code>SVQ-01</code>。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="container panel">
+      <h2>安装与文档</h2>
+      <div class="callout"><strong>Unity 中国资源商店页面</strong>：上架后在此补充商店链接；当前购买、授权与购买前咨询请通过 <a href="mailto:fighting_kapi@163.com">fighting_kapi@163.com</a> 联系。</div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="channel">
+          <span class="label">商店通道</span>
+          <h3>Unity 中国资源商店 <code>.unitypackage</code></h3>
+          <ol>
+            <li>在 Package Manager 先安装 <code>com.unity.nuget.newtonsoft-json</code> 3.2.1 与 <code>com.unity.ugui</code> 1.0.0（<code>.unitypackage</code> 不会自动拉取依赖）。</li>
+            <li>导入 <code>.unitypackage</code>，资源落在 <code>Assets/FightingKapi SkillForge/</code>。</li>
+            <li>按包内 <code>README.md</code> 复制需要的模板、文档、样例与 SKILL（以 <code>~</code> 结尾的目录 Unity 不会自动导入）。</li>
+          </ol>
+        </div>
+        <div class="channel">
+          <span class="label">UPM / tarball 通道</span>
+          <h3>Package Manager / <code>.tgz</code></h3>
+          <ol>
+            <li>在 Package Manager 选择「Add package from tarball...」并选中 <code>.tgz</code>，或在工程 <code>manifest.json</code> 中按分发方式引用包 / tarball。</li>
+            <li>依赖由包元数据自动解析。</li>
+            <li><code>Templates~/</code>、<code>Samples~/</code>、<code>Skills~/</code> 等 <code>~</code> 目录仍按包内 <code>README.md</code> 手动复制到工程或 AI 客户端。</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>文档入口</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>文档</th><th>看什么</th></tr></thead>
+          <tbody>
+            <tr><td><code>README.md</code></td><td>安装步骤、依赖、编辑器工具、已知限制与支持信息</td></tr>
+            <tr><td><code>Documentation~/index.md</code></td><td>随包文档总目录与按任务查找入口</td></tr>
+            <tr><td><code>Documentation~/references/</code></td><td>接入指南、技能制作流程、组件模板格式、组件制作标准、数值文档规范等</td></tr>
+            <tr><td><code>Documentation~/references/本机 MCP 服务.md</code></td><td>菜单命令、客户端配置示例、6 个只读工具与连接故障排查</td></tr>
+            <tr><td><code>Documentation~/UPGRADING.md</code></td><td>按安装通道分节的升级步骤与项目侧改动清单（1.0.0 未内置「检查升级」菜单，按此手动升级）</td></tr>
+            <tr><td><code>CHANGELOG.md</code></td><td>版本变更记录</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>样例选择</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>样例</th><th>定义形态</th><th>内容</th><th>前提 / 注意</th></tr></thead>
+          <tbody>
+            <tr><td><code>Samples~/Minimal</code></td><td>目录形态 <code>Resources/skills/*.json</code></td><td>4 个技能，最快上手</td><td>与 Demo 二选一，不要同工程导入</td></tr>
+            <tr><td><code>Samples~/Demo</code></td><td>总表形态 <code>Resources/skills.json</code></td><td>10 个教学技能与演示场景</td><td>需要 <code>com.unity.ugui</code> 与旧输入管理器（或 <code>Both</code>）；与 Minimal 二选一</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="container panel">
+      <h2>编辑器工具</h2>
+      <p class="muted">以下命令全部位于 Unity 顶部菜单 <code>Tools/FightingKapi/</code> 的同一级（无子菜单）。</p>
+
+      <div class="tool-block">
+        <h3>运行前检查</h3>
+        <p>菜单：<code>Tools/FightingKapi/运行前检查</code>。扫描工程全部 <code>Resources</code>（与运行时实际加载域一致）：检查组件模板存在性、字段与 JSON Schema、实例名与缩写、引用存在性、重名冲突、样例形态冲突等，按「文件:字段 / 原因」列出可定位问题。</p>
+        <ul class="tool-list">
+          <li>结果面板为可调整大小、可滚动的独立窗口：顶部固定摘要与提示，底部「复制检查结果」可复制完整报告。</li>
+          <li>同一份结果同时输出到 Console：通过为普通日志，不通过为红色 Error 日志；完整报告不受弹窗长度限制。</li>
+          <li>它是<strong>静态规则检查</strong>，不执行技能语义验证，也不保证 AI 生成的配置完全正确；公式是否已注册、属性键是否在项目清单中需按接入文档自查。</li>
+        </ul>
+      </div>
+
+      <div class="tool-block">
+        <h3>本机 MCP 服务</h3>
+        <p>为 AI 客户端提供本机只读工具，调用与「运行前检查」同源的 <code>check_skill</code> 校验以及模板 / 文档 / 检索能力。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>菜单项（<code>Tools/FightingKapi/</code> 下同级）</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td><code>启用本机服务</code></td><td>启动本机 MCP 服务，生成新的会话 token 并自动弹出连接信息窗口</td></tr>
+              <tr><td><code>停止本机服务</code></td><td>关闭端口监听，旧 URL 与会话 token 立即失效</td></tr>
+              <tr><td><code>显示连接信息与客户端配置</code></td><td>查看本机 URL、会话 token 与 <code>mcpServers</code> 配置示例</td></tr>
+              <tr><td><code>复制客户端配置到剪贴板</code></td><td>复制完整客户端配置 JSON（含当前 URL 与本次会话 token）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="tool-list">
+          <li><strong>手动启用</strong>：不会在导入包、打开工程或脚本域重载后自动启动；停止服务、关闭 Unity 或脚本域重载后监听停止，再次使用需重新启用。每次启用生成新的 token。</li>
+          <li><strong>传输与协议</strong>：仅监听 <code>127.0.0.1</code>，仅提供 Streamable HTTP <code>POST /mcp</code>（请求头需带 <code>Authorization: Bearer &lt;token&gt;</code> 与 <code>Content-Type: application/json</code>），不提供 SSE / stdio，不访问外网。</li>
+          <li><strong>只读工具</strong>：<code>templates_list</code>、<code>template_get</code>、<code>docs_list</code>、<code>doc_get</code>、<code>search</code>、<code>check_skill</code>。</li>
+          <li><strong>已实测客户端</strong>（1.0.0）：CodeBuddy CN 5.0.0、DeepSeek Harness <code>dsh</code> 0.3.0-rc.4；其他客户端请以其说明为准，仅支持 stdio 或只走 SSE 的实现未验证。</li>
+          <li>完整菜单说明、客户端配置 JSON、工具参数与排障见包内 <code>Documentation~/references/本机 MCP 服务.md</code> 与 <code>README.md</code>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container panel">
+      <h2>FAQ / 已知问题</h2>
+      <div class="faq-list">
+        <details>
+          <summary>导入包后编译报 CS0246（找不到 Newtonsoft 类型）</summary>
+          <p>从商店下载的 <code>.unitypackage</code> 不会自动拉取依赖。请先在 Package Manager 安装 <code>com.unity.nuget.newtonsoft-json</code> 3.2.1 与 <code>com.unity.ugui</code> 1.0.0，再导入本包。</p>
+        </details>
+        <details>
+          <summary>同时导入 Minimal 和 Demo 后报错</summary>
+          <p>两套样例必须二选一，不要放在同一工程。删除其中一套，确认工程内没有多份 <code>abea.config.json</code>，再运行「运行前检查」。两者分别使用目录形态与总表形态，共存会触发运行期 <code>SVQ-01</code> 冲突。</p>
+        </details>
+        <details>
+          <summary>模板 / 文档 / 样例 / SKILL 没有出现在工程里</summary>
+          <p><code>Templates~/</code>、<code>Documentation~/</code>、<code>Samples~/</code>、<code>Skills~/</code> 以 <code>~</code> 结尾，Unity 不会自动导入为资产。请按包内 <code>README.md</code> 将它们复制到工程对应位置或 AI 客户端目录。</p>
+        </details>
+        <details>
+          <summary>Demo 打开场景出现 Missing Script 或 UI 不显示</summary>
+          <p>请整目录复制样例并保留随附 <code>.meta</code> 文件，不要只复制其中一部分。确认已安装 <code>com.unity.ugui</code>，且 <code>Project Settings &gt; Player &gt; Active Input Handling</code> 设置为旧输入或 <code>Both</code>。</p>
+        </details>
+        <details>
+          <summary>本机 MCP 客户端连不上，或每次打开 Unity 都要重新启用</summary>
+          <p>本机 MCP 服务按设计必须手动启用：只监听 <code>127.0.0.1</code>，每次启用生成新的会话 token，停止服务、关闭 Unity 或脚本域重载后监听停止，不会自动恢复。请在 <code>Tools/FightingKapi/启用本机服务</code> 后，用「显示连接信息与客户端配置」或「复制客户端配置到剪贴板」获取当前 URL 与 token，并确认客户端支持 Streamable HTTP <code>POST /mcp</code> 与 <code>Authorization: Bearer &lt;token&gt;</code>。</p>
+        </details>
+        <details>
+          <summary>本机 MCP 服务支持哪些 AI 客户端和传输方式</summary>
+          <p>仅支持 MCP Streamable HTTP（<code>POST /mcp</code>），不提供 SSE 长连接或 stdio。1.0.0 实测通过 CodeBuddy CN 5.0.0 与 DeepSeek Harness <code>dsh</code> 0.3.0-rc.4；其他客户端（例如只支持 stdio 或依赖 SSE / 会话 ID 的实现）未验证，请以客户端说明为准。</p>
+        </details>
+        <details>
+          <summary>「运行前检查」通过是否代表技能一定正确</summary>
+          <p>不代表。「运行前检查」与 MCP <code>check_skill</code> 只做静态规则检查（模板、字段与 schema、命名、引用、重名与样例冲突等），不执行技能语义验证，不保证 AI 生成的配置完全正确；公式是否已注册、属性键是否在项目清单中需按接入文档自查。AI 输出质量取决于所用模型与客户端。</p>
+        </details>
+        <details>
+          <summary>Demo 没有声音 / 包内为什么没有音频素材</summary>
+          <p>这是产品的正常定位：本资源不随包提供音频素材，只提供播放音频的工具能力 <code>ActorOriginSoundFx</code> 与 <code>IAudioPlayer</code> 接入契约，音频资源由接入项目自行准备与配置。Demo 的 10 个教学技能未配置音效，因此默认无声，不属于缺陷或待补功能。</p>
+        </details>
+        <details>
+          <summary>是否做过独立的 Windows Player 实机验收</summary>
+          <p>运行验收以团结引擎编辑器内 Play 为准（已由开发者手动复验真实键鼠、画面与 UI）；Windows Player 仅做了启动干净与同候选程序化烟测主链验证。本版本未宣称在独立 Player 中完成真实键鼠 / 画面 / 音频素材验收，也未把它列为缺陷或待补项。</p>
+        </details>
+        <details>
+          <summary>有没有独立 CLI / 外部工具程序；支持 Godot / Unreal 吗</summary>
+          <p>1.0.0 不随包提供独立 <code>abea-cli</code> 可执行程序或外部 .NET MCP 程序；配置校验使用编辑器「运行前检查」或本机 MCP 服务。当前版本仅包含 Unity / 团结引擎运行时，不包含 Godot / Unreal 运行时。</p>
+        </details>
+        <details>
+          <summary>Android 构建支持到什么程度</summary>
+          <p>1.0.0 已在全新干净工程中验证最小 Android ARM64（IL2CPP）构建成功（<code>ABEADemo.unity</code>，errors=0）；不承诺真机运行验证。构建前需安装团结引擎 1.x 的 Android 构建模块。</p>
+        </details>
+        <details>
+          <summary>有没有「检查升级」菜单；1.x 之后是否收费</summary>
+          <p>1.0.0 未内置「检查升级」菜单，升级按包内 <code>Documentation~/UPGRADING.md</code> 的手动步骤处理（后续 1.x 版本按计划补充）。授权为单席位买断；<code>1.x</code> 大版本内免费更新，<code>2.x</code> 及以后大版本通过 Unity 中国资源商店 Major Upgrade 机制付费升级，具体以商店页面为准。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="changelog">
+    <div class="container panel">
+      <h2>更新日志</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="ver">1.0.0 <span class="pill">首个公开版本</span> <span class="muted small">2026-12-19</span></div>
+          <ul>
+            <li>ABEA 运行时框架与组件实现器：Abil / Behavior / Effect / Actor 四大类组件与统一 <code>SkillContext</code>。</li>
+            <li>官方组件模板全集（37 份，含 JSONC 配置示例与 JSON Schema）；支持工程侧自扩展组件模板与实现器。</li>
+            <li>编辑器工具：<code>Tools/FightingKapi/运行前检查</code>（可缩放、可滚动结果窗口，支持一键复制完整结果）与本机 MCP 服务（只读工具、客户端配置与一键复制）。</li>
+            <li>随包样例：<code>Minimal</code>（4 技能，目录形态）与 <code>Demo</code>（10 个教学技能与演示场景，总表形态），二选一。</li>
+            <li>文档与 AI 协作：<code>Documentation~/references/</code>（含《本机 MCP 服务》）、<code>Skills~/abea-skill-author/</code>、<code>UPGRADING.md</code>、许可与第三方声明。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:14px;">完整变更记录见包内 <code>CHANGELOG.md</code>。</p>
+    </div>
+  </section>
+
+  <section class="section" id="screenshots">
+    <div class="container panel">
+      <h2>实机截图</h2>
+      <div class="shots">
+        <div class="shot-placeholder"><strong>Demo 场景 · 技能释放与事件面板</strong><span>实机截图待上架时补充</span></div>
+        <div class="shot-placeholder"><strong>编辑器工具 · 运行前检查 / 本机 MCP 服务</strong><span>实机截图待上架时补充</span></div>
+      </div>
+      <p class="muted small" style="margin:12px 0 0;">本页不使用 AI 生成概念图；截图由发布者在真实团结引擎运行环境中截取后更新。</p>
+    </div>
+  </section>
+
+  <section class="section" id="license">
+    <div class="container panel">
+      <h2>许可与第三方声明</h2>
+      <ul>
+        <li><strong>授权依据</strong>：通过 Unity 中国资源商店购买本资源包，适用《Unity 中国资源商店用户服务条款及最终用户许可协议》及其附录 1《资源商店最终用户许可协议》（平台标准 EULA）。包内 <code>LICENSE.md</code> 仅为许可与产品说明，不构成独立 EULA，也不替代平台标准 EULA；如两者不一致，以平台标准 EULA 为准。官方条款见 <a href="https://assetstore.cdn.u3d.cn/public_resource/legal/unity-cn-as-terms-of-service-and-eula-202508.pdf" rel="noopener">平台标准 EULA 链接</a>。</li>
+        <li><strong>授权与席位</strong>：单席位买断授权（1 个自然人 1 个席位，可在个人最多 2 台机器安装；同公司多人使用按人数购买席位；构建机 / CI 与终端玩家不占席位）。公司或工作室范围一次性买断可通过 <a href="mailto:fighting_kapi@163.com">fighting_kapi@163.com</a> 联系并另行签署书面协议。</li>
+        <li><strong>使用范围</strong>：可用于个人与商业项目，可修改配置与代码；用本框架制作的游戏 / 应用可自由发布与销售，无需版税。不得转售、再分发、共享源码 / 模板 / 文档 / 示例、上传公开仓库或用于制作同类竞争工具；具体以平台标准 EULA 与商店页面标注为准。</li>
+        <li><strong>更新</strong>：<code>1.x</code> 大版本内免费更新；<code>2.x</code> 及以后大版本通过 Unity 中国资源商店 Major Upgrade 机制付费升级（以商店页面为准）。</li>
+        <li><strong>第三方声明</strong>：见包内 <code>Third-Party Notices.txt</code>（Newtonsoft.Json MIT、Kenney Particle Pack CC0 素材与 <code>com.unity.ugui</code> 依赖说明等）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <div class="container panel">
+      <h2>支持与联系</h2>
+      <div class="contact-box">
+        <div class="addr">
+          <span>支持与业务联系邮箱</span>
+          <a href="mailto:fighting_kapi@163.com">fighting_kapi@163.com</a>
+        </div>
+        <button class="btn small" id="copy-email" type="button" aria-label="复制支持邮箱">复制邮箱</button>
+      </div>
+      <ul>
+        <li><strong>支持范围</strong>：安装与依赖问题、样例运行问题、编辑器「运行前检查」与本机 MCP 服务使用问题、许可与购买咨询、缺陷反馈。</li>
+        <li><strong>反馈建议附带</strong>：团结引擎版本（如 1.10.4 / 2022.3.62t16）、操作系统、安装通道（<code>.unitypackage</code> 或 UPM / tarball）、使用的样例、复现步骤、Console 错误日志（关键报错行）与相关配置文件片段。</li>
+        <li><strong>响应说明</strong>：通过邮箱按收到顺序处理；安全类问题（如本机 MCP 服务）请在邮件标题注明「安全」。</li>
+        <li><strong>版本变更</strong>：见包内 <code>CHANGELOG.md</code> 与本页「更新日志」。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div>
+      <p>© 2026 深圳卡皮互娱网络科技有限公司（品牌 FightingKapi）。保留所有权利。</p>
+      <p>FightingKapi SkillForge（ABEA）· 产品最小支持页；完整文档随包提供。</p>
+    </div>
+    <p><a href="#top">回到顶部 ↑</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const btn = document.getElementById('copy-email');
+  if (!btn) return;
+  const email = 'fighting_kapi@163.com';
+  const original = btn.textContent;
+  const show = (text) => {
+    btn.textContent = text;
+    window.setTimeout(() => { btn.textContent = original; }, 1800);
+  };
+  btn.addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+        show('已复制');
+        return;
+      }
+    } catch (_) {}
+    const area = document.createElement('textarea');
+    area.value = email;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(area);
+    show(ok ? '已复制' : '请手动复制');
+  });
+})();
+</script>
 </body>
 </html>
